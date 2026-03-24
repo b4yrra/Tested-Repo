@@ -1,28 +1,29 @@
-export const ProductCard = () => {
-  /**
-   * TODO: Students need to implement:
-   * 1. Accept product as prop
-   * 2. Display product information (image, title, price, category)
-   * 3. Add to cart functionality
-   * 4. Handle product data properly
-   */
+import { useState } from "react";
+
+export const ProductCard = ({ product, addToCart }) => {
+  const [added, setAdded] = useState(false);
+
+  if (!product) return null;
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
+  };
 
   return (
     <div className="product-card">
       <div className="product-image">
-        {/* TODO: Add product image */}
-        <div
+        <img
+          src={product.image}
+          alt={product.title}
           style={{
             height: "250px",
-            background: "#f0f0f0",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            width: "100%",
+            objectFit: "contain",
+            padding: "1rem",
           }}
-        >
-          <p>Product Image</p>
-        </div>
-
+        />
         <div className="product-actions">
           <button className="action-btn wishlist">♥</button>
           <button className="action-btn quick-view">👁</button>
@@ -30,19 +31,22 @@ export const ProductCard = () => {
       </div>
 
       <div className="product-info">
-        {/* TODO: Add product category */}
-        <span className="product-category">Category</span>
-
-        {/* TODO: Add product title */}
-        <h3 className="product-name">Product Title</h3>
-
+        <span className="product-category">{product.category}</span>
+        <h3 className="product-name">
+          {product.title.length > 50
+            ? product.title.substring(0, 50) + "..."
+            : product.title}
+        </h3>
         <div className="product-price">
-          {/* TODO: Add product price */}
-          <span className="current-price">$0.00</span>
+          <span className="current-price">${product.price.toFixed(2)}</span>
         </div>
-
-        {/* TODO: Add to cart functionality */}
-        <button className="add-to-cart-btn">Add to Cart</button>
+        <button
+          className="add-to-cart-btn"
+          onClick={handleAddToCart}
+          style={{ background: added ? "#22c55e" : "" }}
+        >
+          {added ? "✓ Added!" : "Add to Cart"}
+        </button>
       </div>
     </div>
   );

@@ -1,42 +1,22 @@
 import React, { useState } from "react";
 
-export const Header = () => {
+export const Header = ({
+  cartProducts,
+  cartItems,
+  totalPrice,
+  updateQuantity,
+  removeFromCart,
+}) => {
   const [isCartOpen, setIsCartOpen] = useState(false);
-
-  /**
-   * TODO: Students need to implement:
-   * 1. Cart state management (useState or custom hook)
-   * 2. Add to cart functionality
-   * 3. Remove from cart functionality
-   * 4. Update quantity functionality
-   * 5. Calculate totals
-   */
-
-  // Placeholder data - students should replace this with their own implementation
-  const cartProducts = [];
-  const cartItems = 0;
-  const totalPrice = 0;
-
-  const updateQuantity = (productId, newQuantity) => {
-    // TODO: Implement quantity update logic
-    console.log("Update quantity:", productId, newQuantity);
-  };
-
-  const removeFromCart = (productId) => {
-    // TODO: Implement remove from cart logic
-    console.log("Remove from cart:", productId);
-  };
 
   return (
     <>
       <header className="shop-header">
         <div className="header-container">
-          {/* Logo */}
           <div className="logo">
             <h1>ShopName</h1>
           </div>
 
-          {/* Navigation */}
           <nav className="nav">
             <ul className="nav-list">
               <li>
@@ -61,11 +41,9 @@ export const Header = () => {
             <button className="icon-btn">
               <span className="icon">🔍</span>
             </button>
-
             <button className="icon-btn">
               <span className="icon">👤</span>
             </button>
-
             <button
               className="icon-btn cart-btn"
               onClick={() => setIsCartOpen(true)}
@@ -99,20 +77,44 @@ export const Header = () => {
                   {cartProducts.map(({ product, quantity }) => (
                     <div key={product.id} className="cart-item">
                       <div className="item-info">
-                        <h4>{product.title}</h4>
+                        <h4>
+                          {product.title.length > 40
+                            ? product.title.substring(0, 40) + "..."
+                            : product.title}
+                        </h4>
                         <p>${product.price.toFixed(2)}</p>
                       </div>
 
                       <div className="item-controls">
                         <div className="quantity-controls">
-                          <button className="quantity-btn">−</button>
+                          <button
+                            className="quantity-btn"
+                            onClick={() =>
+                              updateQuantity(product.id, quantity - 1)
+                            }
+                          >
+                            −
+                          </button>
                           <span className="quantity-display">{quantity}</span>
-                          <button className="quantity-btn">+</button>
+                          <button
+                            className="quantity-btn"
+                            onClick={() =>
+                              updateQuantity(product.id, quantity + 1)
+                            }
+                          >
+                            +
+                          </button>
                         </div>
 
                         <div className="item-actions">
-                          <div className="item-total">$0</div>
-                          <button className="remove-btn" title="Remove item">
+                          <div className="item-total">
+                            ${(product.price * quantity).toFixed(2)}
+                          </div>
+                          <button
+                            className="remove-btn"
+                            title="Remove item"
+                            onClick={() => removeFromCart(product.id)}
+                          >
                             🗑️
                           </button>
                         </div>
@@ -132,7 +134,7 @@ export const Header = () => {
                   </div>
                   <div className="total-row grand-total">
                     <span>Total:</span>
-                    <span>$0.00</span>
+                    <span>${(totalPrice + 5).toFixed(2)}</span>
                   </div>
                 </div>
 
